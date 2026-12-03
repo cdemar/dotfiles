@@ -32,7 +32,11 @@ Each folder is a [GNU Stow](https://www.gnu.org/software/stow/) package. Inside 
 ```bash
 git clone git@github.com:cdemar/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-rm -f ~/.zshrc ~/.ssh/config   # Stow won't overwrite existing files
+# Stow won't overwrite existing files. Move any that exist out of the way:
+mkdir -p ~/dotfiles-backup
+for f in ~/.zshrc ~/.p10k.zsh ~/.ssh/config ~/.config/wezterm/wezterm.lua; do
+  [ -e "$f" ] && [ ! -L "$f" ] && mv "$f" ~/dotfiles-backup/
+done
 make install-all               # or: make install   for essentials only
 ```
 
